@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 10.0.19041 gives access to the WinRT Bluetooth GATT server APIs. Runs on Windows 10 1903+ and 11. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.18362.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Allows building the Windows app from macOS / Linux. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Synco.Windows</RootNamespace>
+    <AssemblyName>Synco</AssemblyName>
+    <Product>Synco</Product>
+    <Company>Synco</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\Synco.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationDefaultFont>Segoe UI, 9pt</ApplicationDefaultFont>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Synco.Core\Synco.Core.csproj" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The iPhone / iPad web app is shared with the Mac app and embedded into Synco.exe. -->
+    <EmbeddedResource Include="..\..\mac\Web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\Synco.ico" LogicalName="Synco.ico" />
+  </ItemGroup>
+</Project>

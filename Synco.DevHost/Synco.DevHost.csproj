@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the Synco server on any OS with a logging fake platform (no real input).
+       Used to test the protocol / transports with the real phone apps from a Mac or Linux box. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Synco.Core\Synco.Core.csproj" />
+  </ItemGroup>
+</Project>
