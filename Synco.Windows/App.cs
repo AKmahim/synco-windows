@@ -161,9 +161,11 @@ internal sealed class App : ApplicationContext
         return s != null ? new Icon(s) : SystemIcons.Application;
     }
 
-    /// <summary>The largest icon frame; PictureBox scales it down to the requested size.</summary>
+    /// <summary>The logo mark (embedded Logo.png, 256 px); PictureBox scales it down to the requested size.</summary>
     public static Bitmap LogoBitmap(int size)
     {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Logo.png");
+        if (s != null) return new Bitmap(s);
         using var big = new Icon(AppIcon, new Size(Math.Max(size * 2, 128), Math.Max(size * 2, 128)));
         return big.ToBitmap();
     }

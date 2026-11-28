@@ -108,12 +108,7 @@ i.inline { width: 16px; height: 16px; vertical-align: -3px; }
 
 #connect { align-items: center; justify-content: center; padding: calc(var(--safe-top) + 24px) 24px calc(var(--safe-bottom) + 24px); }
 .connect-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.logo {
-  width: 64px; height: 64px; border-radius: var(--r-lg);
-  background: var(--accent); color: var(--on-accent);
-  display: flex; align-items: center; justify-content: center;
-}
-.logo i[data-icon] { width: 34px; height: 34px; }
+.logo { width: 64px; height: 64px; display: block; }
 .connect-card h1 { margin: 16px 0 4px; font-size: 26px; font-weight: 600; }
 .connect-card > p { margin: 0 0 24px; }
 #code-form { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }

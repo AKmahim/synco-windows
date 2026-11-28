@@ -30,5 +30,6 @@
     <!-- The iPhone / iPad web app (copied from synco-mac by sync-web.sh), embedded into Synco.exe. -->
     <EmbeddedResource Include="..\Web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\Synco.ico" LogicalName="Synco.ico" />
+    <EmbeddedResource Include="Assets\Logo.png" LogicalName="Logo.png" />
   </ItemGroup>
 </Project>
