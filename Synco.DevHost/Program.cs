@@ -2,11 +2,11 @@ using System.Collections.Concurrent;
 using System.Text.Json.Nodes;
 using Synco.Core;
 
-// Usage: dotnet run --project Synco.DevHost -- [--tcp 47390] [--http 47391] [--ws 47392] [--web ../mac/Web] [--code 123456]
+// Usage: dotnet run --project Synco.DevHost -- [--tcp 47390] [--http 47391] [--ws 47392] [--web ../Web] [--code 123456]
 var opts = args.Select((a, i) => (a, i)).Where(x => x.a.StartsWith("--")).ToDictionary(x => x.a[2..], x => args.ElementAtOrDefault(x.i + 1) ?? "");
 int Port(string k, int d) => opts.TryGetValue(k, out var v) && int.TryParse(v, out var p) ? p : d;
 
-var webRoot = Path.GetFullPath(opts.GetValueOrDefault("web") ?? Path.Combine(AppContext.BaseDirectory, "../../../../../mac/Web"));
+var webRoot = Path.GetFullPath(opts.GetValueOrDefault("web") ?? Path.Combine(AppContext.BaseDirectory, "../../../../Web"));
 var settings = Settings.Load(Path.Combine(Path.GetTempPath(), "synco-devhost"));
 if (opts.TryGetValue("code", out var code) && code.Length == 6) { settings.ConnectionCode = code; settings.Save(); }
 

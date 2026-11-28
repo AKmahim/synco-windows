@@ -31,7 +31,7 @@ internal static class NetworkInfo
         return null;
     }
 
-    /// <summary>DNS-safe host label, e.g. "Mahims-Laptop" (used as "Mahims-Laptop.local").</summary>
+    /// <summary>DNS-safe host label, e.g. "My-Laptop" (used as "My-Laptop.local").</summary>
     public static string HostLabel(string computerName)
     {
         var s = Regex.Replace(computerName, "[^A-Za-z0-9-]+", "-").Trim('-');
@@ -102,7 +102,7 @@ internal sealed class DnsSdAdvertiser : IDisposable
     private IntPtr _ip4;
     private bool _registered;
 
-    /// <summary>"Mahims-Laptop.local" once registered, otherwise null.</summary>
+    /// <summary>"My-Laptop.local" once registered, otherwise null.</summary>
     public string? HostName { get; private set; }
 
     public bool Register(string computerName, string? ipv4)

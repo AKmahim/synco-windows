@@ -27,8 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The iPhone / iPad web app is shared with the Mac app and embedded into Synco.exe. -->
-    <EmbeddedResource Include="..\..\mac\Web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The iPhone / iPad web app (copied from synco-mac by sync-web.sh), embedded into Synco.exe. -->
+    <EmbeddedResource Include="..\Web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\Synco.ico" LogicalName="Synco.ico" />
   </ItemGroup>
 </Project>

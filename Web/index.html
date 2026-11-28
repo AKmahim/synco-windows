@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Synco</title>
+  <meta name="description" content="Control your Mac or Windows PC from your iPhone.">
+  <meta name="theme-color" content="#161719">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Synco">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============================== Connect / pairing ============================== -->
+<main id="connect" class="view">
+  <div class="connect-card">
+    <div class="logo"><i data-icon="cursor"></i></div>
+    <h1>Synco</h1>
+    <p id="connect-status" class="muted">Connecting to your computer…</p>
+
+    <form id="code-form" hidden>
+      <label for="code-input">Connection code</label>
+      <input id="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      <p class="hint">Shown in Synco Preferences on your computer.</p>
+      <button type="submit" class="btn primary">Connect</button>
+    </form>
+
+    <div id="install-hint" class="install" hidden>
+      <b>Install on your iPhone</b>
+      <p>Tap <i data-icon="share" class="inline"></i> Share, then <b>Add to Home Screen</b>. Synco then opens full-screen like an app.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============================== Remote ============================== -->
+<main id="remote" class="view" hidden>
+  <section class="pad-area">
+    <button id="topbar" type="button">
+      <span class="topbar-mac"><i data-icon="monitor"></i><span id="conn-dot" class="dot"></span></span>
+      <span id="mac-name" class="ellipsis">Computer</span>
+      <span id="focus" class="focus" hidden>
+        <span class="sep">·</span>
+        <img id="focus-icon" alt="">
+        <span id="focus-title" class="ellipsis"></span>
+      </span>
+      <i data-icon="chevron-right" class="chev"></i>
+    </button>
+
+    <div class="pad-row">
+      <div id="trackpad">
+        <div id="overlay" class="overlay" hidden>
+          <i data-icon="warning"></i>
+          <p id="overlay-text"></p>
+        </div>
+      </div>
+      <div id="strip">
+        <button type="button" class="strip-arrow" data-scroll="40" data-repeat><i data-icon="chevron-up"></i></button>
+        <button type="button" class="strip-arrow" data-scroll="-40" data-repeat><i data-icon="chevron-down"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mouse-buttons">
+    <div class="mbtn" data-b="l"></div>
+    <div class="mbtn mid" data-b="m"></div>
+    <div class="mbtn" data-b="r"></div>
+  </section>
+
+  <nav id="toolbar">
+    <button type="button" class="tool" id="menu-btn" aria-label="Settings"><i data-icon="menu"></i></button>
+    <div class="tools">
+      <button type="button" class="tool" data-panel="media" aria-label="Media"><i data-icon="play-circle"></i></button>
+      <button type="button" class="tool" data-panel="apps" aria-label="Apps"><i data-icon="grid"></i></button>
+      <button type="button" class="tool" data-panel="web" aria-label="Web"><i data-icon="globe"></i></button>
+      <button type="button" class="tool" data-panel="keyboard" aria-label="Keyboard"><i data-icon="keyboard"></i></button>
+      <button type="button" class="tool" data-panel="fn" aria-label="Function keys"><span class="tool-label"><em>Fn</em></span></button>
+      <button type="button" class="tool" id="ctrl-btn" aria-label="Modifier keys"><span class="tool-label"><em>Ctrl</em></span></button>
+      <button type="button" class="tool" data-panel="power" aria-label="Power"><i data-icon="power"></i></button>
+      <button type="button" class="tool" data-panel="clipboard" aria-label="Clipboard"><i data-icon="clipboard"></i></button>
+    </div>
+  </nav>
+
+  <!-- Sticky modifiers (Ctrl toggle) -->
+  <section id="mods" class="keyrow" hidden>
+    <button type="button" class="key" data-mod="shift">Shift</button>
+    <button type="button" class="key" data-mod="ctrl">Ctrl</button>
+    <button type="button" class="key" data-mod="cmd" id="mod-cmd">Cmd</button>
+    <button type="button" class="key" data-mod="option" id="mod-option">Option</button>
+    <button type="button" class="key" data-sys="appswitcher" aria-label="App switcher"><i data-icon="switcher"></i></button>
+    <button type="button" class="key" data-sys="launchpad" aria-label="Launchpad"><i data-icon="grid"></i></button>
+    <button type="button" class="key" data-sys="desktop" aria-label="Show desktop"><i data-icon="monitor"></i></button>
+  </section>
+
+  <div id="panels">
+    <!-- Media -->
+    <section class="panel" data-panel="media" hidden>
+      <div class="media">
+        <div class="dpad">
+          <button type="button" class="dpad-btn up" data-media="volup" data-repeat aria-label="Volume up"><i data-icon="plus"></i></button>
+          <button type="button" class="dpad-btn down" data-media="voldown" data-repeat aria-label="Volume down"><i data-icon="minus"></i></button>
+          <button type="button" class="dpad-btn left" data-media="prev" aria-label="Previous"><i data-icon="rewind"></i></button>
+          <button type="button" class="dpad-btn right" data-media="next" aria-label="Next"><i data-icon="forward"></i></button>
+          <button type="button" class="play" data-media="play" aria-label="Play / pause"><i data-icon="play"></i><i data-icon="pause"></i></button>
+        </div>
+        <div class="media-side">
+          <button type="button" class="key square" data-media="mute" aria-label="Mute"><i data-icon="mute"></i></button>
+          <button type="button" class="key square" data-key="f" data-mods="ctrl,cmd" aria-label="Full screen"><i data-icon="fullscreen"></i></button>
+          <button type="button" class="key square danger" data-key="w" data-mods="cmd" aria-label="Close window"><i data-icon="x"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="panel" data-panel="apps" hidden>
+      <div class="panel-head">
+        <span class="muted">Tap an app to open it on your computer</span>
+        <button type="button" class="icon-btn" id="apps-refresh" aria-label="Refresh"><i data-icon="refresh"></i></button>
+      </div>
+      <div id="apps" class="scrollable"><p class="muted center">Loading…</p></div>
+    </section>
+
+    <!-- Web browser -->
+    <section class="panel" data-panel="web" hidden>
+      <div class="web-grid">
+        <button type="button" class="key ghost" data-key="[" data-mods="cmd" aria-label="Back"><i data-icon="arrow-left"></i></button>
+        <button type="button" class="key ghost" data-key="]" data-mods="cmd" aria-label="Forward"><i data-icon="arrow-right"></i></button>
+        <button type="button" class="key ghost" data-key="t" data-mods="cmd" aria-label="New tab"><i data-icon="tab"></i></button>
+        <button type="button" class="key ghost" data-key="f" data-mods="ctrl,cmd" aria-label="Full screen"><i data-icon="fullscreen"></i></button>
+        <button type="button" class="key ghost" data-key="w" data-mods="cmd" aria-label="Close tab"><i data-icon="x"></i></button>
+        <button type="button" class="key ghost" data-key="-" data-mods="cmd" aria-label="Zoom out"><i data-icon="zoom-out"></i></button>
+        <button type="button" class="key ghost" data-key="=" data-mods="cmd" aria-label="Zoom in"><i data-icon="zoom-in"></i></button>
+        <button type="button" class="key ghost" data-key="r" data-mods="cmd" aria-label="Reload"><i data-icon="refresh"></i></button>
+        <button type="button" class="key ghost" data-key="h" data-mods="cmd,shift" aria-label="Home"><i data-icon="home"></i></button>
+        <button type="button" class="key ghost" data-key="n" data-mods="cmd" aria-label="New window"><i data-icon="external"></i></button>
+      </div>
+      <div id="bookmarks" class="chips"></div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="panel" data-panel="keyboard" hidden>
+      <div class="keyrow">
+        <button type="button" class="key" data-key="esc">Esc</button>
+        <button type="button" class="key" data-key="tab">Tab</button>
+        <button type="button" class="key" data-key="left" data-repeat aria-label="Left"><i data-icon="tri-left"></i></button>
+        <button type="button" class="key" data-key="up" data-repeat aria-label="Up"><i data-icon="tri-up"></i></button>
+        <button type="button" class="key" data-key="down" data-repeat aria-label="Down"><i data-icon="tri-down"></i></button>
+        <button type="button" class="key" data-key="right" data-repeat aria-label="Right"><i data-icon="tri-right"></i></button>
+        <button type="button" class="key" data-key="backspace" data-repeat aria-label="Backspace"><i data-icon="backspace"></i></button>
+        <button type="button" class="key" data-key="return" aria-label="Return"><i data-icon="return"></i></button>
+      </div>
+      <form id="buffer-form" class="buffer" hidden>
+        <input id="buffer-input" placeholder="Type, then press Return to send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="btn primary small">Send</button>
+      </form>
+      <button type="button" id="kbd-reopen" class="btn ghost small">Show keyboard</button>
+    </section>
+
+    <!-- Fn / numeric keypad -->
+    <section class="panel" data-panel="fn" hidden>
+      <div class="fn-grid" id="fn-grid">
+        <button type="button" class="key" data-key="esc">Esc</button>
+        <button type="button" class="key" data-key="tab">Tab</button>
+        <button type="button" class="key fnnum" id="fn-toggle"><b class="fn">FN</b><b class="num">NUM</b></button>
+        <button type="button" class="key pad" data-fnkey="f1" data-numkey="backspace"><small>F1</small><b>⌫</b></button>
+        <button type="button" class="key pad" data-fnkey="f2" data-numkey="kpdiv"><small>F2</small><b>/</b></button>
+        <button type="button" class="key pad" data-fnkey="f3" data-numkey="kpmul"><small>F3</small><b>*</b></button>
+        <button type="button" class="key" data-key="kpminus">−</button>
+
+        <button type="button" class="key sm" data-key="insert">Insert</button>
+        <button type="button" class="key sm" data-key="home">Home</button>
+        <button type="button" class="key sm" data-key="pageup">PgUp</button>
+        <button type="button" class="key pad" data-fnkey="f4" data-numkey="kp7"><small>F4</small><b>7</b></button>
+        <button type="button" class="key pad" data-fnkey="f5" data-numkey="kp8"><small>F5</small><b>8</b></button>
+        <button type="button" class="key pad" data-fnkey="f6" data-numkey="kp9"><small>F6</small><b>9</b></button>
+        <button type="button" class="key" data-key="kpplus">+</button>
+
+        <button type="button" class="key sm" data-key="delete" data-repeat>Delete</button>
+        <button type="button" class="key sm" data-key="end">End</button>
+        <button type="button" class="key sm" data-key="pagedown">PgDn</button>
+        <button type="button" class="key pad" data-fnkey="f7" data-numkey="kp4"><small>F7</small><b>4</b></button>
+        <button type="button" class="key pad" data-fnkey="f8" data-numkey="kp5"><small>F8</small><b>5</b></button>
+        <button type="button" class="key pad" data-fnkey="f9" data-numkey="kp6"><small>F9</small><b>6</b></button>
+        <button type="button" class="key" data-key="kpequals">=</button>
+
+        <span></span>
+        <button type="button" class="key" data-key="up" data-repeat aria-label="Up"><i data-icon="tri-up"></i></button>
+        <span></span>
+        <button type="button" class="key pad" data-fnkey="f10" data-numkey="kp1"><small>F10</small><b>1</b></button>
+        <button type="button" class="key pad" data-fnkey="f11" data-numkey="kp2"><small>F11</small><b>2</b></button>
+        <button type="button" class="key pad" data-fnkey="f12" data-numkey="kp3"><small>F12</small><b>3</b></button>
+        <button type="button" class="key enter" data-key="kpenter"><small>enter</small><span>return</span></button>
+
+        <button type="button" class="key" data-key="left" data-repeat aria-label="Left"><i data-icon="tri-left"></i></button>
+        <button type="button" class="key" data-key="down" data-repeat aria-label="Down"><i data-icon="tri-down"></i></button>
+        <button type="button" class="key" data-key="right" data-repeat aria-label="Right"><i data-icon="tri-right"></i></button>
+        <button type="button" class="key zero" data-key="kp0">0</button>
+        <button type="button" class="key" data-key="kpdot">.</button>
+      </div>
+    </section>
+
+    <!-- Power -->
+    <section class="panel" data-panel="power" hidden>
+      <div class="tiles">
+        <button type="button" class="tile" data-sys="sleep"><i data-icon="moon"></i><span>Sleep</span></button>
+        <button type="button" class="tile" data-sys="displaysleep"><i data-icon="display-off"></i><span>Display Off</span></button>
+        <button type="button" class="tile" data-sys="lock"><i data-icon="lock"></i><span>Lock Screen</span></button>
+        <button type="button" class="tile danger" data-sys="logout" data-confirm="Log out"><i data-icon="logout"></i><span>Log Out</span></button>
+        <button type="button" class="tile danger" data-sys="restart" data-confirm="Restart"><i data-icon="restart"></i><span>Restart</span></button>
+        <button type="button" class="tile danger" data-sys="shutdown" data-confirm="Shut down"><i data-icon="power"></i><span>Shut Down</span></button>
+      </div>
+    </section>
+
+    <!-- Clipboard -->
+    <section class="panel" data-panel="clipboard" hidden>
+      <div class="clip">
+        <label for="clip-out">Send to computer</label>
+        <textarea id="clip-out" rows="2" placeholder="Paste or type text for your computer's clipboard"></textarea>
+        <div class="clip-actions">
+          <button type="button" class="btn ghost small" id="clip-paste" hidden>Paste from iPhone</button>
+          <button type="button" class="btn primary small" id="clip-send">Copy to computer</button>
+        </div>
+        <label for="clip-in">From computer</label>
+        <textarea id="clip-in" rows="2" readonly placeholder="Tap Get to fetch your computer's clipboard"></textarea>
+        <div class="clip-actions">
+          <button type="button" class="btn ghost small" id="clip-get">Get</button>
+          <button type="button" class="btn primary small" id="clip-copy">Copy</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden field that drives the iPhone keyboard. 16px stops iOS from zooming on focus. -->
+  <input id="kbd" type="text" value="  " autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="Keyboard input">
+</main>
+
+<!-- ============================== Settings sheet ============================== -->
+<div id="sheet-backdrop" class="backdrop" hidden></div>
+<aside id="settings" class="sheet" hidden>
+  <header>
+    <h2>Settings</h2>
+    <button type="button" class="icon-btn" id="settings-close" aria-label="Close"><i data-icon="x"></i></button>
+  </header>
+  <div class="sheet-body scrollable">
+    <h3>Touchpad</h3>
+    <div class="card">
+      <label class="row slider">Tracking speed<input type="range" min="0" max="1" step="0.01" data-setting="tracking"></label>
+      <label class="row slider">Scrolling speed<input type="range" min="0" max="1" step="0.01" data-setting="scroll"></label>
+      <label class="row">Natural scrolling<input type="checkbox" class="switch" data-setting="natural"></label>
+    </div>
+
+    <h3>Interface</h3>
+    <div class="card">
+      <label class="row">Mouse buttons<input type="checkbox" class="switch" data-setting="mouseButtons"></label>
+      <label class="row">Scroll strip<input type="checkbox" class="switch" data-setting="strip"></label>
+      <label class="row">Left-handed mode<input type="checkbox" class="switch" data-setting="leftHanded"></label>
+      <label class="row">Keyboard buffer<small>Type first, send with Return</small><input type="checkbox" class="switch" data-setting="buffer"></label>
+    </div>
+
+    <h3>This device</h3>
+    <div class="card">
+      <label class="row">Name<input type="text" class="text" data-setting="name" maxlength="40"></label>
+    </div>
+
+    <h3>Connection</h3>
+    <div class="card">
+      <div class="row"><span>Computer</span><span id="settings-mac" class="muted"></span></div>
+      <div class="row buttons">
+        <button type="button" class="btn ghost small" id="reconnect-btn">Reconnect</button>
+        <button type="button" class="btn danger small" id="forget-btn">Forget code</button>
+      </div>
+    </div>
+
+    <h3>Gestures</h3>
+    <ul class="help">
+      <li>One finger moves the pointer. Tap to click.</li>
+      <li>Tap, then tap-and-hold and move, to drag.</li>
+      <li>Two fingers scroll. Two-finger tap right-clicks.</li>
+      <li>Three-finger swipe: up for Mission Control, down for App Exposé, left or right to switch Spaces.</li>
+      <li>Ctrl button: sticky Shift / Ctrl / Cmd / Option. Tap once for the next key, twice to lock.</li>
+    </ul>
+    <p class="muted center small">Synco web 1.0</p>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
